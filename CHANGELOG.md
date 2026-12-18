@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.0] — 2026-12-18
+
+### Changed
+
+- **Breaking:** default `output` is now `"text"` (`list[str]`) instead of
+  `"chunks"`. Use `output="chunks"` when you need `Chunk` objects with metadata.
+  This matches common vector-DB APIs such as `Chroma.from_texts()`.
+
 ## [0.1.4] — 2026-12-18
 
 ### Added

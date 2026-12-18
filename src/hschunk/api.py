@@ -10,6 +10,7 @@ from hschunk.chunker import Chunker
 from hschunk.config import (
     DEFAULT_CHUNK_OVERLAP,
     DEFAULT_CHUNK_SIZE,
+    DEFAULT_OUTPUT,
     KeepSeparator,
     LengthUnit,
     OutputMode,
@@ -36,7 +37,7 @@ def chunk_text(
     language: str | None = None,
     preserve_structure: bool = True,
     metadata: Mapping[str, Any] | None = None,
-    output: OutputMode = "chunks",
+    output: OutputMode = DEFAULT_OUTPUT,
 ) -> list[Any]:
     """
     Chunk raw text.
@@ -69,7 +70,7 @@ def chunk_texts(
     *,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
-    output: OutputMode = "chunks",
+    output: OutputMode = DEFAULT_OUTPUT,
     **kwargs: Any,
 ) -> list[Any]:
     """
@@ -101,7 +102,7 @@ def chunk_file(
     language: str | None = None,
     preserve_structure: bool = True,
     metadata: Mapping[str, Any] | None = None,
-    output: OutputMode = "chunks",
+    output: OutputMode = DEFAULT_OUTPUT,
 ) -> list[Any]:
     """Extract and chunk a single document from a filesystem path."""
     return _default_chunker(
@@ -126,7 +127,7 @@ def chunk_files(
     *,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
-    output: OutputMode = "chunks",
+    output: OutputMode = DEFAULT_OUTPUT,
     **kwargs: Any,
 ) -> list[Any]:
     """Extract and chunk multiple documents."""
@@ -145,7 +146,7 @@ def chunk_folder(
     extensions: Iterable[str] | None = None,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
-    output: OutputMode = "chunks",
+    output: OutputMode = DEFAULT_OUTPUT,
     **kwargs: Any,
 ) -> list[Any]:
     """Extract and chunk documents under a directory."""
@@ -163,7 +164,7 @@ def chunk_bytes(
     filename: str,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
-    output: OutputMode = "chunks",
+    output: OutputMode = DEFAULT_OUTPUT,
     **kwargs: Any,
 ) -> list[Any]:
     """Extract and chunk an in-memory document."""
@@ -181,7 +182,7 @@ def chunk_stream(
     filename: str,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
-    output: OutputMode = "chunks",
+    output: OutputMode = DEFAULT_OUTPUT,
     **kwargs: Any,
 ) -> list[Any]:
     """

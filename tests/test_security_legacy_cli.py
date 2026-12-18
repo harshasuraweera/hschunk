@@ -43,7 +43,7 @@ def test_legacy_adapter_roundtrip(tmp_path: Path) -> None:
         from hschunk import chunk_bytes
 
         chunks = chunk_bytes(b"ole", filename="old.doc", chunk_size=50, chunk_overlap=5)
-        assert "converted" in chunks[0].text
+        assert "converted" in chunks[0]
     finally:
         configure_legacy_adapter(None)
 

@@ -65,6 +65,6 @@ def test_preserve_structure_infers_language_from_py(tmp_path: Path) -> None:
     path = tmp_path / "mod.py"
     path.write_text("x = 1\n\ny = 2\n\nz = 3\n", encoding="utf-8")
     chunker = Chunker(chunk_size=10, chunk_overlap=2, preserve_structure=True)
-    chunks = chunker.file(path)
+    chunks = chunker.file(path, output="chunks")
     assert chunks
     assert chunks[0].metadata.get("language") in {"python", "py"}

@@ -75,7 +75,7 @@ def test_xlsx_and_xlsm_flag(tmp_path: Path) -> None:
     wb.save(path)
     text = read_text(path)
     assert "HSChunk" in text
-    chunks = chunk_file(path)
+    chunks = chunk_file(path, output="chunks")
     assert chunks[0].metadata.get("macros_executed") is False
 
 

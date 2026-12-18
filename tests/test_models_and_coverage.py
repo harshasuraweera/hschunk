@@ -111,5 +111,5 @@ def test_token_aware_tiktoken() -> None:
 
 
 def test_html_title_metadata(fixtures_dir: Path) -> None:
-    chunks = chunk_file(fixtures_dir / "data" / "sample.html")
+    chunks = chunk_file(fixtures_dir / "data" / "sample.html", output="chunks")
     assert chunks[0].metadata.get("title") == "HSChunk HTML"

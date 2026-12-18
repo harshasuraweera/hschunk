@@ -10,6 +10,7 @@ from typing import Any, BinaryIO, Literal, overload
 from hschunk.config import (
     DEFAULT_CHUNK_OVERLAP,
     DEFAULT_CHUNK_SIZE,
+    DEFAULT_OUTPUT,
     ChunkConfig,
     KeepSeparator,
     LengthUnit,
@@ -100,7 +101,7 @@ class Chunker:
         preserve_structure: bool = True,
         metadata: Mapping[str, Any] | None = None,
         encoding_name: str = "cl100k_base",
-        output: OutputMode = "chunks",
+        output: OutputMode = DEFAULT_OUTPUT,
     ) -> None:
         self._config = ChunkConfig(
             chunk_size=chunk_size,
@@ -186,9 +187,9 @@ class Chunker:
         self,
         value: str,
         *,
-        output: Literal["chunks"] = "chunks",
+        output: Literal["text"] = "text",
         **overrides: Any,
-    ) -> list[Chunk]: ...
+    ) -> list[str]: ...
 
     @overload
     def text(self, value: str, *, output: OutputMode, **overrides: Any) -> list[Any]: ...

@@ -43,8 +43,8 @@ PyPI: [pypi.org/project/hschunk](https://pypi.org/project/hschunk/)
 Publishing uses PyPI **Trusted Publishing** (OIDC) from GitHub Actions. Push a version tag to release:
 
 ```bash
-git tag v0.1.4
-git push origin v0.1.4
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package.
@@ -55,11 +55,12 @@ The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package.
 from hschunk import chunk_text, chunk_file
 
 # Raw text — always treated as text, never as a path
-chunks = chunk_text("Your long text goes here.")
+# Default return type is list[str] (ready for Chroma / embeddings)
+texts = chunk_text("Your long text goes here.")
 
 # Documents
-chunks = chunk_file("document.pdf")
-chunks = chunk_file("document.pdf", chunk_size=1000, chunk_overlap=200)
+texts = chunk_file("document.pdf")
+texts = chunk_file("document.pdf", chunk_size=1000, chunk_overlap=200)
 ```
 
 ### Multiple texts, files, and folders
@@ -95,7 +96,10 @@ text = read_text("document.pdf")
 ### Output modes
 
 ```python
-# Structured chunks (default) — use .text for vector DBs
+# Plain strings (default) — ready for Chroma / embeddings
+texts = chunk_file("document.pdf")
+
+# Structured Chunk objects (text + metadata)
 chunks = chunk_file("document.pdf", output="chunks")
 print(chunks[0].text)
 print(chunks[0].metadata)
@@ -103,28 +107,32 @@ print(chunks[0].metadata)
 # LangChain Document objects
 docs = chunk_file("document.pdf", output="documents")
 
-# Plain strings or dicts
-texts = chunk_file("document.pdf", output="text")
+# Dicts
 dicts = chunk_file("document.pdf", output="dicts")
 ```
 
 ### Vector databases (Chroma, etc.)
 
-`Chroma.from_texts()` expects **strings**, not `Chunk` objects:
+Default output is already strings:
 
 ```python
-from hschunk import as_metadatas, as_texts, chunk_file
+from hschunk import chunk_file
 
-chunks = chunk_file("document.pdf")
+texts = chunk_file("document.pdf")
+Chroma.from_texts(texts=texts, embedding=embeddings)
+```
+
+Need source metadata for citations?
+
+```python
+from hschunk import as_metadatas, chunk_file
+
+chunks = chunk_file("document.pdf", output="chunks")
 Chroma.from_texts(
-    texts=as_texts(chunks),
+    texts=[c.text for c in chunks],
     metadatas=as_metadatas(chunks),
     embedding=embeddings,
 )
-
-# Or request strings directly:
-texts = chunk_file("document.pdf", output="text")
-Chroma.from_texts(texts=texts, embedding=embeddings)
 ```
 
 ### Reusable configuration

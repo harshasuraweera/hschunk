@@ -15,6 +15,7 @@ KeepSeparator = bool | Literal["start", "end"]
 DEFAULT_CHUNK_SIZE = 500
 DEFAULT_CHUNK_OVERLAP = 100
 DEFAULT_SEPARATORS: list[str] = ["\n\n", "\n", " ", ""]
+DEFAULT_OUTPUT: OutputMode = "text"
 
 
 @dataclass(frozen=True, slots=True)

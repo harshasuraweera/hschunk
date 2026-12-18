@@ -27,15 +27,19 @@ def test_chunk_raw_text_not_path(tmp_path: Path) -> None:
     # A string that looks like a path must still be treated as text.
     fake = str(tmp_path / "missing.pdf")
     chunks = chunk_text(fake, chunk_size=500, chunk_overlap=50)
-    assert isinstance(chunks[0], Chunk)
-    assert "".join(c.text for c in chunks) == fake
-    # Crucially: no FileNotFoundError — path-like strings are never opened.
-    assert all(c.metadata.get("source") == "text" for c in chunks)
+    assert isinstance(chunks[0], str)
+    assert "".join(chunks) == fake
+
+
+def test_default_output_is_strings(sample_text: str) -> None:
+    parts = chunk_text(sample_text, chunk_size=80, chunk_overlap=10)
+    assert parts
+    assert all(isinstance(p, str) for p in parts)
 
 
 def test_chunk_alias_matches_chunk_text(sample_text: str) -> None:
     assert chunk is chunk_text
-    assert chunk(sample_text, output="text") == chunk_text(sample_text, output="text")
+    assert chunk(sample_text) == chunk_text(sample_text)
 
 
 def test_chunk_texts_batch(sample_text: str) -> None:
@@ -43,16 +47,17 @@ def test_chunk_texts_batch(sample_text: str) -> None:
         [sample_text, "Second short document."],
         chunk_size=80,
         chunk_overlap=10,
+        output="chunks",
     )
     assert any(c.metadata.get("text_index") == 0 for c in parts)
     assert any(c.metadata.get("text_index") == 1 for c in parts)
     chunker = Chunker(chunk_size=80, chunk_overlap=10)
-    assert chunker.texts([sample_text, "extra"])
+    assert all(isinstance(p, str) for p in chunker.texts([sample_text, "extra"]))
 
 
 def test_chunk_deterministic(sample_text: str) -> None:
-    a = chunk_text(sample_text, chunk_size=80, chunk_overlap=20, output="text")
-    b = chunk_text(sample_text, chunk_size=80, chunk_overlap=20, output="text")
+    a = chunk_text(sample_text, chunk_size=80, chunk_overlap=20)
+    b = chunk_text(sample_text, chunk_size=80, chunk_overlap=20)
     assert a == b
     assert len(a) >= 1
 
@@ -64,9 +69,12 @@ def test_chunk_overlap_validation() -> None:
 
 def test_chunk_file_txt(fixtures_dir: Path) -> None:
     path = fixtures_dir / "text" / "sample.txt"
-    chunks = chunk_file(path, chunk_size=80, chunk_overlap=10)
+    texts = chunk_file(path, chunk_size=80, chunk_overlap=10)
+    assert all(isinstance(t, str) for t in texts)
+    assert "HSChunk" in "".join(texts)
+
+    chunks = chunk_file(path, chunk_size=80, chunk_overlap=10, output="chunks")
     assert all(isinstance(c, Chunk) for c in chunks)
-    assert "HSChunk" in "".join(c.text for c in chunks)
     assert chunks[0].metadata["extension"] == "txt"
 
 
@@ -79,6 +87,7 @@ def test_chunk_files_and_folder(fixtures_dir: Path) -> None:
     folder = chunk_folder(fixtures_dir / "text", chunk_size=100, chunk_overlap=10)
     assert len(multi) >= 2
     assert len(folder) >= 2
+    assert all(isinstance(t, str) for t in multi)
 
 
 def test_chunk_bytes_and_stream(fixtures_dir: Path) -> None:
@@ -90,7 +99,8 @@ def test_chunk_bytes_and_stream(fixtures_dir: Path) -> None:
         chunk_size=60,
         chunk_overlap=10,
     )
-    assert [c.text for c in from_bytes] == [c.text for c in from_stream]
+    assert from_bytes == from_stream
+    assert all(isinstance(t, str) for t in from_bytes)
 
 
 def test_read_text(fixtures_dir: Path) -> None:
@@ -99,8 +109,11 @@ def test_read_text(fixtures_dir: Path) -> None:
 
 
 def test_output_modes(sample_text: str) -> None:
-    texts = chunk_text(sample_text, chunk_size=40, chunk_overlap=5, output="text")
+    texts = chunk_text(sample_text, chunk_size=40, chunk_overlap=5)
     assert all(isinstance(t, str) for t in texts)
+
+    chunks = chunk_text(sample_text, chunk_size=40, chunk_overlap=5, output="chunks")
+    assert isinstance(chunks[0], Chunk)
 
     dicts = chunk_text(sample_text, chunk_size=40, chunk_overlap=5, output="dicts")
     assert "text" in dicts[0] and "metadata" in dicts[0]
