@@ -35,7 +35,16 @@ pip install "hschunk[tokens]"    # tiktoken-based token lengths
 pip install "hschunk[all]"       # docs + ocr + tokens + dev tools
 ```
 
-PyPI name **`hschunk`** was verified available at the time of the 0.1.0 release (package page returned 404 / not found).
+PyPI: [pypi.org/project/hschunk](https://pypi.org/project/hschunk/)
+
+Publishing uses PyPI **Trusted Publishing** (OIDC) from GitHub Actions. Push a version tag to release:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package. The pending trusted publisher on PyPI becomes active after the first successful tag publish.
 
 ## Quick start
 
