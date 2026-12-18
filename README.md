@@ -26,22 +26,25 @@ Maintained under the **HSWorks** ecosystem by **harshasuraweera** (`hi@harshasur
 pip install hschunk
 ```
 
-Core install supports raw-text chunking and built-in readers that use the standard library (plus LangChain text splitters). Add extras for document formats:
+The **default** install includes document readers (PDF, DOCX, PPTX, XLSX, ODF, EPUB, RTF, HTML, YAML, and more) plus LangChain text splitters — enough for `chunk_file("document.pdf")` with no extra extras.
+
+Optional extras:
 
 ```bash
-pip install "hschunk[docs]"      # PDF, DOCX, PPTX, XLSX, ODF, EPUB, RTF, HTML, YAML
-pip install "hschunk[ocr]"       # image / scanned-PDF OCR (Tesseract)
+pip install "hschunk[ocr]"       # image / scanned-PDF OCR (needs system Tesseract)
 pip install "hschunk[tokens]"    # tiktoken-based token lengths
-pip install "hschunk[all]"       # docs + ocr + tokens + dev tools
+pip install "hschunk[all]"       # ocr + tokens + dev tools
 ```
+
+`hschunk[docs]` remains as a no-op compatibility alias (document deps are already included by default).
 
 PyPI: [pypi.org/project/hschunk](https://pypi.org/project/hschunk/)
 
 Publishing uses PyPI **Trusted Publishing** (OIDC) from GitHub Actions. Push a version tag to release:
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
+git tag v0.1.2
+git push origin v0.1.2
 ```
 
 The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package.

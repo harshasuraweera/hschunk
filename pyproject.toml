@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hschunk"
-version = "0.1.1"
+version = "0.1.2"
 description = "Universal document and text chunking library for RAG, agents, and semantic search."
 readme = "README.md"
 license = "MIT"
@@ -44,26 +44,26 @@ classifiers = [
 dependencies = [
   "langchain-text-splitters>=0.3.0,<1.0.0",
   "langchain-core>=0.3.0,<1.0.0",
+  # Document formats ship with the default install
+  "pypdf>=5.0.0",
+  "python-docx>=1.1.0",
+  "python-pptx>=1.0.0",
+  "openpyxl>=3.1.0",
+  "odfpy>=1.4.1",
+  "ebooklib>=0.18",
+  "striprtf>=0.0.26",
+  "beautifulsoup4>=4.12.0",
+  "lxml>=5.0.0",
+  "PyYAML>=6.0",
+  "tomli>=2.0.0; python_version < '3.11'",
 ]
 
 [project.optional-dependencies]
-pdf = ["pypdf>=5.0.0"]
-docx = ["python-docx>=1.1.0"]
-pptx = ["python-pptx>=1.0.0"]
-xlsx = ["openpyxl>=3.1.0"]
-odf = ["odfpy>=1.4.1"]
-epub = ["ebooklib>=0.18"]
-rtf = ["striprtf>=0.0.26"]
-html = ["beautifulsoup4>=4.12.0", "lxml>=5.0.0"]
-yaml = ["PyYAML>=6.0"]
-toml = ["tomli>=2.0.0; python_version < '3.11'"]
-docs = [
-  "hschunk[pdf,docx,pptx,xlsx,odf,epub,rtf,html,yaml,toml]",
-]
+# Kept for compatibility with older install instructions (now a no-op).
+docs = []
 ocr = [
   "Pillow>=10.0.0",
   "pytesseract>=0.3.10",
-  "hschunk[pdf]",
 ]
 tokens = ["tiktoken>=0.7.0"]
 legacy = []
@@ -78,7 +78,7 @@ dev = [
   "twine>=5.0.0",
 ]
 all = [
-  "hschunk[docs,ocr,tokens,dev]",
+  "hschunk[ocr,tokens,dev]",
 ]
 
 [project.urls]

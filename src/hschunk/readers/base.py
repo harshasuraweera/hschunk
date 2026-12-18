@@ -55,9 +55,12 @@ class BaseReader(ABC):
                 missing.append(module_name)
         if missing:
             extras = ", ".join(missing)
+            hint = "pip install -U hschunk"
+            if self.name.startswith("ocr") or "ocr" in self.name:
+                hint = "pip install 'hschunk[ocr]'"
             raise DependencyError(
                 f"Reader '{self.name}' requires missing packages: {extras}. "
-                f"Install with: pip install 'hschunk[docs]'"
+                f"Install with: {hint}"
             )
 
 

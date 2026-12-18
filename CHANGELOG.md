@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] — 2026-12-18
+
+### Changed
+
+- Default `pip install hschunk` now includes document format dependencies (PDF, DOCX, PPTX, XLSX, ODF, EPUB, RTF, HTML, YAML, …).
+- `hschunk[docs]` is a compatibility no-op; optional extras remain `ocr`, `tokens`, and `all`.
+- Dependency error hints point to `pip install -U hschunk` (or `hschunk[ocr]` for OCR).
+
 ## [0.1.1] — 2026-12-18
 
 ### Added
