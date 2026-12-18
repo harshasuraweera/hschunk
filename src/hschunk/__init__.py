@@ -41,7 +41,7 @@ __all__ = [
     "read_text",
 ]
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __author__ = "harshasuraweera"
 __author_email__ = "hi@harshasuraweera.com"
 __organization__ = "HSWorks"

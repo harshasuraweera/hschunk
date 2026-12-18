@@ -43,8 +43,8 @@ PyPI: [pypi.org/project/hschunk](https://pypi.org/project/hschunk/)
 Publishing uses PyPI **Trusted Publishing** (OIDC) from GitHub Actions. Push a version tag to release:
 
 ```bash
-git tag v0.1.2
-git push origin v0.1.2
+git tag v0.1.3
+git push origin v0.1.3
 ```
 
 The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package.

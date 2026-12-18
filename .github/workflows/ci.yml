@@ -13,12 +13,13 @@ concurrency:
 
 jobs:
   test:
-    name: test (py${{ matrix.python-version }})
+    name: test (py${{ matrix.python-version }}, lc-${{ matrix.langchain }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
+        langchain: ["0.3", "1.x"]
 
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +33,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[tokens,dev]"
+          if [ "${{ matrix.langchain }}" = "0.3" ]; then
+            pip install "langchain-core>=0.3.0,<1.0.0" "langchain-text-splitters>=0.3.0,<1.0.0"
+          else
+            pip install "langchain-core>=1.0.0,<2.0.0" "langchain-text-splitters>=1.0.0,<2.0.0"
+          fi
+          python -c "import langchain_core; import importlib.metadata as m; print('langchain-core', m.version('langchain-core')); print('langchain-text-splitters', m.version('langchain-text-splitters'))"
 
       - name: Lint
         run: ruff check src tests

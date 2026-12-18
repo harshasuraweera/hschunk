@@ -104,7 +104,8 @@ def get_language_separators(language: str | None) -> list[str] | None:
         lang_enum = Language(resolved) if hasattr(Language, resolved) else None
         if lang_enum is None:
             # Try matching by value / name case-insensitively.
-            for member in Language:
+            members = getattr(Language, "__members__", {})
+            for member in members.values():
                 if member.value.lower() == resolved or member.name.lower() == resolved:
                     lang_enum = member
                     break
@@ -133,7 +134,8 @@ def langchain_language(language: str | None) -> Any | None:
         from langchain_text_splitters import Language
     except ImportError:  # pragma: no cover
         return None
-    for member in Language:
+    members = getattr(Language, "__members__", {})
+    for member in members.values():
         if member.value.lower() == resolved or member.name.lower() == resolved:
             return member
     return None
