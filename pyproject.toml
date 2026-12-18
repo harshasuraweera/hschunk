@@ -10,10 +10,10 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-  { name = "harshasuraweera" },
+  { name = "harshasuraweera", email = "hi@harshasuraweera.com" },
 ]
 maintainers = [
-  { name = "HSWorks" },
+  { name = "HSWorks", email = "hi@harshasuraweera.com" },
 ]
 keywords = [
   "chunking",
