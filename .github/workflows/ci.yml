@@ -6,10 +6,16 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    name: test (py${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
 
@@ -34,3 +40,32 @@ jobs:
 
       - name: Tests
         run: pytest --cov=hschunk --cov-report=term-missing
+
+  build:
+    name: build (sdist + wheel)
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+
+      - name: Build package
+        run: python -m build
+
+      - name: Check metadata (twine)
+        run: twine check dist/*
+
+      - name: Verify wheel install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install dist/*.whl
+          python -c "import hschunk; from hschunk import chunk; print(hschunk.__version__); assert chunk('hello world', chunk_size=5, chunk_overlap=1)"

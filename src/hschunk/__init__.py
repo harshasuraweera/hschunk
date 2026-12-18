@@ -38,5 +38,6 @@ __all__ = [
 ]
 
 __version__ = "0.1.0"
-__author__ = "Harsha Suraweera"
+__author__ = "harshasuraweera"
+__author_email__ = "hi@harshasuraweera.com"
 __organization__ = "HSWorks"

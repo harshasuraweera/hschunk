@@ -10,6 +10,11 @@ from hschunk.readers.base import BaseReader, ReaderResult, decode_text
 from hschunk.readers.json_reader import _flatten
 from hschunk.readers.registry import register_reader
 
+if sys.version_info >= (3, 11):
+    import tomllib as _toml
+else:  # Python 3.10
+    import tomli as _toml
+
 
 class TomlReader(BaseReader):
     extensions = ("toml",)
@@ -18,14 +23,7 @@ class TomlReader(BaseReader):
     def extract(self, data: bytes, *, filename: str | None = None) -> ReaderResult:
         raw = decode_text(data, filename=filename)
         try:
-            if sys.version_info >= (3, 11):
-                import tomllib
-
-                payload: Any = tomllib.loads(raw)
-            else:
-                import tomli  # type: ignore[import-not-found]
-
-                payload = tomli.loads(raw)
+            payload: Any = _toml.loads(raw)
         except Exception as exc:
             raise ReaderError(f"Invalid TOML: {exc}") from exc
 

@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Universal document and text chunking library for RAG, agents, and semantic search."
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [
   { name = "harshasuraweera", email = "hi@harshasuraweera.com" },
@@ -73,17 +74,22 @@ dev = [
   "mypy>=1.13.0",
   "types-PyYAML>=6.0.0",
   "types-beautifulsoup4>=4.12.0",
+  "build>=1.2.0",
+  "twine>=5.0.0",
 ]
 all = [
   "hschunk[docs,ocr,tokens,dev]",
 ]
 
 [project.urls]
-Homepage = "https://github.com/HSWorks/hschunk"
-Documentation = "https://github.com/HSWorks/hschunk#readme"
-Repository = "https://github.com/HSWorks/hschunk"
-Issues = "https://github.com/HSWorks/hschunk/issues"
-Changelog = "https://github.com/HSWorks/hschunk/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/harshasuraweera/hschunk"
+Documentation = "https://github.com/harshasuraweera/hschunk#readme"
+Repository = "https://github.com/harshasuraweera/hschunk"
+Issues = "https://github.com/harshasuraweera/hschunk/issues"
+Changelog = "https://github.com/harshasuraweera/hschunk/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/harshasuraweera/hschunk/issues"
+# PyPI project page (set after first publish)
+# Source = "https://pypi.org/project/hschunk/"
 
 [project.scripts]
 hschunk = "hschunk.cli:main"
@@ -100,6 +106,7 @@ include = [
   "README.md",
   "LICENSE",
   "CHANGELOG.md",
+  "SECURITY.md",
   "pyproject.toml",
 ]
 
@@ -149,5 +156,7 @@ module = [
   "odf.*",
   "pytesseract.*",
   "tiktoken.*",
+  "tomli",
+  "tomli.*",
 ]
 ignore_missing_imports = true

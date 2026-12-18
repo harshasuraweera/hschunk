@@ -2,13 +2,19 @@
 
 **Universal document and text chunking for RAG, agents, and semantic search.**
 
+[![CI](https://github.com/harshasuraweera/hschunk/actions/workflows/ci.yml/badge.svg)](https://github.com/harshasuraweera/hschunk/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/hschunk.svg)](https://pypi.org/project/hschunk/)
+[![Python](https://img.shields.io/pypi/pyversions/hschunk.svg)](https://pypi.org/project/hschunk/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 HSChunk extracts text from many document formats and splits it with LangChain’s official [`RecursiveCharacterTextSplitter`](https://reference.langchain.com/python/langchain-text-splitters/character/RecursiveCharacterTextSplitter). No LLM, API key, embedding model, or network is required for document processing.
 
-Maintained under the **HSWorks** ecosystem by **Harsha Suraweera**.
+Maintained under the **HSWorks** ecosystem by **harshasuraweera** (`hi@harshasuraweera.com`).
 
 | | |
 |---|---|
-| Package | `hschunk` |
+| Package | [`hschunk`](https://pypi.org/project/hschunk/) |
+| Repository | [github.com/harshasuraweera/hschunk](https://github.com/harshasuraweera/hschunk) |
 | Import | `import hschunk` |
 | License | MIT |
 | Python | 3.10+ |
