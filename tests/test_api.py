@@ -16,6 +16,8 @@ from hschunk import (
     chunk_files,
     chunk_folder,
     chunk_stream,
+    chunk_text,
+    chunk_texts,
     read_text,
 )
 from hschunk.exceptions import UnsupportedFormatError, ValidationError
@@ -24,23 +26,40 @@ from hschunk.exceptions import UnsupportedFormatError, ValidationError
 def test_chunk_raw_text_not_path(tmp_path: Path) -> None:
     # A string that looks like a path must still be treated as text.
     fake = str(tmp_path / "missing.pdf")
-    chunks = chunk(fake, chunk_size=500, chunk_overlap=50)
+    chunks = chunk_text(fake, chunk_size=500, chunk_overlap=50)
     assert isinstance(chunks[0], Chunk)
     assert "".join(c.text for c in chunks) == fake
     # Crucially: no FileNotFoundError — path-like strings are never opened.
     assert all(c.metadata.get("source") == "text" for c in chunks)
 
 
+def test_chunk_alias_matches_chunk_text(sample_text: str) -> None:
+    assert chunk is chunk_text
+    assert chunk(sample_text, output="text") == chunk_text(sample_text, output="text")
+
+
+def test_chunk_texts_batch(sample_text: str) -> None:
+    parts = chunk_texts(
+        [sample_text, "Second short document."],
+        chunk_size=80,
+        chunk_overlap=10,
+    )
+    assert any(c.metadata.get("text_index") == 0 for c in parts)
+    assert any(c.metadata.get("text_index") == 1 for c in parts)
+    chunker = Chunker(chunk_size=80, chunk_overlap=10)
+    assert chunker.texts([sample_text, "extra"])
+
+
 def test_chunk_deterministic(sample_text: str) -> None:
-    a = chunk(sample_text, chunk_size=80, chunk_overlap=20, output="text")
-    b = chunk(sample_text, chunk_size=80, chunk_overlap=20, output="text")
+    a = chunk_text(sample_text, chunk_size=80, chunk_overlap=20, output="text")
+    b = chunk_text(sample_text, chunk_size=80, chunk_overlap=20, output="text")
     assert a == b
     assert len(a) >= 1
 
 
 def test_chunk_overlap_validation() -> None:
     with pytest.raises(ValidationError):
-        chunk("hello", chunk_size=10, chunk_overlap=10)
+        chunk_text("hello", chunk_size=10, chunk_overlap=10)
 
 
 def test_chunk_file_txt(fixtures_dir: Path) -> None:
@@ -80,13 +99,13 @@ def test_read_text(fixtures_dir: Path) -> None:
 
 
 def test_output_modes(sample_text: str) -> None:
-    texts = chunk(sample_text, chunk_size=40, chunk_overlap=5, output="text")
+    texts = chunk_text(sample_text, chunk_size=40, chunk_overlap=5, output="text")
     assert all(isinstance(t, str) for t in texts)
 
-    dicts = chunk(sample_text, chunk_size=40, chunk_overlap=5, output="dicts")
+    dicts = chunk_text(sample_text, chunk_size=40, chunk_overlap=5, output="dicts")
     assert "text" in dicts[0] and "metadata" in dicts[0]
 
-    docs = chunk(sample_text, chunk_size=40, chunk_overlap=5, output="documents")
+    docs = chunk_text(sample_text, chunk_size=40, chunk_overlap=5, output="documents")
     assert hasattr(docs[0], "page_content")
     assert docs[0].page_content == texts[0]
 

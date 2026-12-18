@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from hschunk import Chunk, chunk, chunk_file
+from hschunk import Chunk, chunk_file, chunk_text
 from hschunk.config import ChunkConfig
 from hschunk.exceptions import DependencyError, ValidationError
 from hschunk.models import ExtractedDocument
@@ -34,7 +34,7 @@ def test_chunk_and_document_models() -> None:
 
 
 def test_empty_text_returns_no_chunks() -> None:
-    assert chunk("") == []
+    assert chunk_text("") == []
 
 
 def test_decode_text_fallback() -> None:
@@ -85,7 +85,7 @@ def test_cli_dicts_and_folder(fixtures_dir: Path, capsys: pytest.CaptureFixture[
 
 def test_token_aware_tiktoken() -> None:
     pytest.importorskip("tiktoken")
-    parts = chunk(
+    parts = chunk_text(
         "hello world " * 50,
         chunk_size=20,
         chunk_overlap=5,

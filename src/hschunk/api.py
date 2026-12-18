@@ -21,7 +21,7 @@ def _default_chunker(**kwargs: Any) -> Chunker:
     return Chunker(**kwargs)
 
 
-def chunk(
+def chunk_text(
     text: str,
     *,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
@@ -58,6 +58,32 @@ def chunk(
         metadata=metadata,
         output=output,
     ).text(text)
+
+
+# Backward-compatible alias — prefer ``chunk_text``.
+chunk = chunk_text
+
+
+def chunk_texts(
+    texts: Sequence[str],
+    *,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+    chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
+    output: OutputMode = "chunks",
+    **kwargs: Any,
+) -> list[Any]:
+    """
+    Chunk multiple raw text strings.
+
+    Results are concatenated in input order. Each source string gets its own
+    ``text_index`` in chunk metadata.
+    """
+    return _default_chunker(
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
+        output=output,
+        **kwargs,
+    ).texts(texts)
 
 
 def chunk_file(
@@ -190,5 +216,7 @@ __all__ = [
     "chunk_files",
     "chunk_folder",
     "chunk_stream",
+    "chunk_text",
+    "chunk_texts",
     "read_text",
 ]

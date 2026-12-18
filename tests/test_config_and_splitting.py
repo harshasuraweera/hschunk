@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from hschunk import Chunker, chunk
+from hschunk import Chunker, chunk_text
 from hschunk.config import ChunkConfig, validate_output_mode
 from hschunk.exceptions import ValidationError
 from hschunk.splitting.languages import get_language_separators, resolve_language
@@ -43,12 +43,14 @@ def test_language_separators() -> None:
 
 def test_python_language_chunking() -> None:
     code = "def a():\n    return 1\n\n\ndef b():\n    return 2\n"
-    chunks = chunk(code, chunk_size=40, chunk_overlap=5, language="python", output="text")
+    chunks = chunk_text(
+        code, chunk_size=40, chunk_overlap=5, language="python", output="text"
+    )
     assert chunks
 
 
 def test_token_unit_with_custom_length_function() -> None:
-    chunks = chunk(
+    chunks = chunk_text(
         "one two three four five six",
         chunk_size=3,
         chunk_overlap=1,

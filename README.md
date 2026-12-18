@@ -40,33 +40,36 @@ PyPI: [pypi.org/project/hschunk](https://pypi.org/project/hschunk/)
 Publishing uses PyPI **Trusted Publishing** (OIDC) from GitHub Actions. Push a version tag to release:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
-The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package. The pending trusted publisher on PyPI becomes active after the first successful tag publish.
+The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package.
 
 ## Quick start
 
 ```python
-from hschunk import chunk, chunk_file
+from hschunk import chunk_text, chunk_file
 
 # Raw text — always treated as text, never as a path
-chunks = chunk("Your long text goes here.")
+chunks = chunk_text("Your long text goes here.")
 
 # Documents
 chunks = chunk_file("document.pdf")
 chunks = chunk_file("document.pdf", chunk_size=1000, chunk_overlap=200)
 ```
 
-### Multiple files and folders
+### Multiple texts, files, and folders
 
 ```python
-from hschunk import chunk_files, chunk_folder
+from hschunk import chunk_texts, chunk_files, chunk_folder
 
+chunks = chunk_texts(["First document text...", "Second document text..."])
 chunks = chunk_files(["policy.pdf", "guide.docx", "notes.txt"])
 chunks = chunk_folder("./documents", recursive=True)
 ```
+
+`chunk` remains available as an alias of `chunk_text` for compatibility.
 
 ### In-memory bytes and streams
 
@@ -133,7 +136,7 @@ Configurable: `chunk_size`, `chunk_overlap`, `separators`, `keep_separator`, `st
 Token-aware lengths (optional):
 
 ```python
-chunks = chunk(text, length_unit="tokens", tokenizer="cl100k_base")
+chunks = chunk_text(text, length_unit="tokens", tokenizer="cl100k_base")
 # requires: pip install "hschunk[tokens]"
 ```
 
@@ -207,7 +210,7 @@ mypy src/hschunk
 
 ```
 src/hschunk/
-  api.py           # chunk, chunk_file, chunk_folder, ...
+  api.py           # chunk_text, chunk_texts, chunk_file, chunk_files, ...
   chunker.py       # Chunker class
   models.py        # Chunk, ExtractedDocument
   readers/         # modular format readers

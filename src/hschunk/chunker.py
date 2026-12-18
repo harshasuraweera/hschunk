@@ -203,13 +203,36 @@ class Chunker:
     ) -> list[Any]:
         """Chunk raw text. ``value`` is never treated as a filesystem path."""
         if not isinstance(value, str):
-            raise ValidationError("chunk()/Chunker.text() requires a string")
+            raise ValidationError("chunk_text()/Chunker.text() requires a string")
         config = self._merged_config(**overrides)
         doc_meta = {"source": "text", "reader": "raw", **dict(config.metadata)}
         if metadata:
             doc_meta.update(metadata)
         document = ExtractedDocument(text=value, metadata=doc_meta)
         return self._format(self._build_chunks(document, config), output)
+
+    def texts(
+        self,
+        values: Sequence[str],
+        *,
+        output: OutputMode | None = None,
+        **overrides: Any,
+    ) -> list[Any]:
+        """Chunk multiple raw text strings, concatenating results in order."""
+        if not isinstance(values, Sequence) or isinstance(values, (str, bytes)):
+            raise ValidationError("texts must be a sequence of strings")
+        results: list[Any] = []
+        for index, value in enumerate(values):
+            if not isinstance(value, str):
+                raise ValidationError(f"texts[{index}] must be a string")
+            kwargs: dict[str, Any] = {
+                "metadata": {"text_index": index, "text_count": len(values)},
+                **overrides,
+            }
+            if output is not None:
+                kwargs["output"] = output
+            results.extend(self.text(value, **kwargs))
+        return results
 
     def file(
         self,

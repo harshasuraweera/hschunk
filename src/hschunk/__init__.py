@@ -9,6 +9,8 @@ from hschunk.api import (
     chunk_files,
     chunk_folder,
     chunk_stream,
+    chunk_text,
+    chunk_texts,
     read_text,
 )
 from hschunk.chunker import Chunker
@@ -34,10 +36,12 @@ __all__ = [
     "chunk_files",
     "chunk_folder",
     "chunk_stream",
+    "chunk_text",
+    "chunk_texts",
     "read_text",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __author__ = "harshasuraweera"
 __author_email__ = "hi@harshasuraweera.com"
 __organization__ = "HSWorks"

@@ -20,7 +20,8 @@ chunk_file(path)
 
 ## Design rules
 
-- `chunk(str)` is always raw text — never auto-path detection.
+- `chunk_text(str)` / `chunk(str)` is always raw text — never auto-path detection.
+- Prefer `chunk_text` / `chunk_texts` next to `chunk_file` / `chunk_files`.
 - Format detection for files uses the filename extension only.
 - Readers register themselves by extension in `readers.registry`.
 - Optional extras fail with `DependencyError` and an install hint.

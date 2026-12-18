@@ -2,12 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.1] — 2026-12-18
+
+### Added
+
+- `chunk_text` as the preferred raw-text API (alongside existing `chunk` alias).
+- `chunk_texts` / `Chunker.texts()` for batching multiple raw strings.
+
 ## [0.1.0] — 2026-12-18
 
 ### Added
 
 - Initial public release of **HSChunk** (`hschunk`).
-- Minimal API: `chunk`, `chunk_file`, `chunk_files`, `chunk_folder`, `chunk_bytes`, `chunk_stream`, `read_text`, and `Chunker`.
+- Minimal API: `chunk` / `chunk_text`, `chunk_file`, `chunk_files`, `chunk_folder`, `chunk_bytes`, `chunk_stream`, `read_text`, and `Chunker`.
 - Recursive chunking via LangChain `RecursiveCharacterTextSplitter`.
 - Modular readers for documents, presentations, spreadsheets, web/structured data, source code, and optional OCR images.
 - Output modes: `chunks`, `text`, `dicts`, `documents` (LangChain).
