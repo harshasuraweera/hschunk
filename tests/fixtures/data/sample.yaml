@@ -1,0 +1,5 @@
+project: HSChunk
+org: HSWorks
+tags:
+  - rag
+  - chunking

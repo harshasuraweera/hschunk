@@ -1,0 +1,5 @@
+{
+  "name": "HSChunk",
+  "version": "0.1.0",
+  "features": ["chunk", "chunk_file", "read_text"]
+}

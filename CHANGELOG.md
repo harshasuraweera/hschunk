@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [0.1.0] — 2026-12-18
+
+### Added
+
+- Initial public release of **HSChunk** (`hschunk`).
+- Minimal API: `chunk`, `chunk_file`, `chunk_files`, `chunk_folder`, `chunk_bytes`, `chunk_stream`, `read_text`, and `Chunker`.
+- Recursive chunking via LangChain `RecursiveCharacterTextSplitter`.
+- Modular readers for documents, presentations, spreadsheets, web/structured data, source code, and optional OCR images.
+- Output modes: `chunks`, `text`, `dicts`, `documents` (LangChain).
+- Optional extras: `docs`, `ocr`, `tokens`, `all`.
+- Explicit legacy DOC/XLS/PPT conversion adapter hooks.
+- CLI entry point `hschunk`.
+- Path safety and file-size guards.
+- Test suite and documentation.

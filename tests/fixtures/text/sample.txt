@@ -1,0 +1,6 @@
+HSChunk sample document.
+
+This plain text file is used for integration tests.
+It has multiple paragraphs for recursive splitting.
+
+Final paragraph confirms cross-platform UTF-8 support: café, naïve, 日本語.

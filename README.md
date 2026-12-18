@@ -1,0 +1,207 @@
+# HSChunk
+
+**Universal document and text chunking for RAG, agents, and semantic search.**
+
+HSChunk extracts text from many document formats and splits it with LangChain’s official [`RecursiveCharacterTextSplitter`](https://reference.langchain.com/python/langchain-text-splitters/character/RecursiveCharacterTextSplitter). No LLM, API key, embedding model, or network is required for document processing.
+
+Maintained under the **HSWorks** ecosystem by **Harsha Suraweera**.
+
+| | |
+|---|---|
+| Package | `hschunk` |
+| Import | `import hschunk` |
+| License | MIT |
+| Python | 3.10+ |
+| Platforms | Windows, macOS, Linux |
+
+## Install
+
+```bash
+pip install hschunk
+```
+
+Core install supports raw-text chunking and built-in readers that use the standard library (plus LangChain text splitters). Add extras for document formats:
+
+```bash
+pip install "hschunk[docs]"      # PDF, DOCX, PPTX, XLSX, ODF, EPUB, RTF, HTML, YAML
+pip install "hschunk[ocr]"       # image / scanned-PDF OCR (Tesseract)
+pip install "hschunk[tokens]"    # tiktoken-based token lengths
+pip install "hschunk[all]"       # docs + ocr + tokens + dev tools
+```
+
+PyPI name **`hschunk`** was verified available at the time of the 0.1.0 release (package page returned 404 / not found).
+
+## Quick start
+
+```python
+from hschunk import chunk, chunk_file
+
+# Raw text — always treated as text, never as a path
+chunks = chunk("Your long text goes here.")
+
+# Documents
+chunks = chunk_file("document.pdf")
+chunks = chunk_file("document.pdf", chunk_size=1000, chunk_overlap=200)
+```
+
+### Multiple files and folders
+
+```python
+from hschunk import chunk_files, chunk_folder
+
+chunks = chunk_files(["policy.pdf", "guide.docx", "notes.txt"])
+chunks = chunk_folder("./documents", recursive=True)
+```
+
+### In-memory bytes and streams
+
+```python
+from io import BytesIO
+from hschunk import chunk_bytes, chunk_stream
+
+chunks = chunk_bytes(file_bytes, filename="document.pdf")
+chunks = chunk_stream(BytesIO(file_bytes), filename="document.pdf")
+```
+
+### Extract without chunking
+
+```python
+from hschunk import read_text
+
+text = read_text("document.pdf")
+```
+
+### Output modes
+
+```python
+# Structured chunks (default)
+chunks = chunk_file("document.pdf", output="chunks")
+print(chunks[0].text)
+print(chunks[0].metadata)
+
+# LangChain Document objects
+docs = chunk_file("document.pdf", output="documents")
+
+# Plain strings or dicts
+texts = chunk_file("document.pdf", output="text")
+dicts = chunk_file("document.pdf", output="dicts")
+```
+
+### Reusable configuration
+
+```python
+from hschunk import Chunker
+
+chunker = Chunker(chunk_size=500, chunk_overlap=100)
+chunks = chunker.file("document.pdf")
+chunks = chunker.text("Some text...")
+```
+
+All module-level helpers delegate to the same `Chunker` implementation.
+
+## Chunking engine
+
+HSChunk uses LangChain’s recursive splitter — it does **not** reimplement the algorithm.
+
+Defaults:
+
+| Parameter | Default |
+|---|---|
+| `chunk_size` | `500` |
+| `chunk_overlap` | `100` |
+| `separators` | `["\n\n", "\n", " ", ""]` |
+| `length_function` | `len` |
+| `length_unit` | `"characters"` |
+
+Configurable: `chunk_size`, `chunk_overlap`, `separators`, `keep_separator`, `strip_whitespace`, `is_separator_regex`, `length_function`, `length_unit`, `tokenizer` / `encoding_name`, `language`, `preserve_structure`, `metadata`.
+
+Token-aware lengths (optional):
+
+```python
+chunks = chunk(text, length_unit="tokens", tokenizer="cl100k_base")
+# requires: pip install "hschunk[tokens]"
+```
+
+Language-aware separators cover source code (via LangChain `Language` presets) and multilingual scripts including Sinhala, Tamil, Chinese, and Japanese.
+
+Chunking is deterministic for the same text and configuration.
+
+## Supported formats
+
+| Category | Formats |
+|---|---|
+| Documents | PDF, DOCX, TXT, Markdown, RTF, ODT, EPUB |
+| Presentations | PPTX, ODP |
+| Spreadsheets | XLSX, XLSM *(macros never executed)*, CSV, TSV, ODS |
+| Web / structured | HTML, HTM, XML, JSON, JSONL, YAML, YML, TOML |
+| Code / logs | Python, Java, JS/TS/JSX/TSX, C/C++, C#, Go, Rust, PHP, Kotlin, SQL, shell, logs, common config files |
+| OCR (optional) | PNG, JPG/JPEG, TIFF, BMP, WebP, scanned PDFs |
+| Legacy (optional adapter) | DOC, XLS, PPT via explicitly configured converters only |
+
+Unsupported or corrupted files raise clear errors (`UnsupportedFormatError`, `ReaderError`). A format is only listed once its reader has tests.
+
+### OCR requirements
+
+```bash
+pip install "hschunk[ocr]"
+```
+
+Also install [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) for your OS and desired language packs (`eng`, `sin`, `tam`, `chi_sim`, `jpn`, …). OCR runs locally; quality depends on image resolution and installed languages. Scanned PDFs without embedded images may need page rasterization (e.g. `pdftoppm`) before image OCR.
+
+### Legacy DOC / XLS / PPT
+
+Native support is **not** claimed. Configure an explicit conversion adapter in trusted environments (for example LibreOffice headless):
+
+```python
+from hschunk.legacy import configure_legacy_adapter
+
+def convert(data: bytes, ext: str) -> tuple[bytes, str]:
+    # return (modern_bytes, "docx" | "xlsx" | "pptx" | "pdf" | "txt")
+    ...
+
+configure_legacy_adapter(convert)
+```
+
+## Security notes
+
+- Path resolution helpers can enforce a base directory to block traversal.
+- Single-file reads are capped (default 100 MiB) to limit resource exhaustion.
+- Spreadsheet macros are never executed (`keep_vba=False`).
+- Optional dependencies fail closed with install hints (`DependencyError`).
+
+## CLI
+
+```bash
+hschunk read document.pdf
+hschunk chunk document.pdf --chunk-size 500 --chunk-overlap 100
+hschunk chunk ./docs --recursive
+```
+
+## Development
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -e ".[all]"
+pytest
+ruff check src tests
+mypy src/hschunk
+```
+
+## Project layout
+
+```
+src/hschunk/
+  api.py           # chunk, chunk_file, chunk_folder, ...
+  chunker.py       # Chunker class
+  models.py        # Chunk, ExtractedDocument
+  readers/         # modular format readers
+  splitting/       # LangChain recursive splitter wrappers
+  ocr/             # optional Tesseract integration
+  legacy/          # optional DOC/XLS/PPT adapters
+  security/        # path and size guards
+```
+
+## License
+
+MIT © 2026 Harsha Suraweera / HSWorks
