@@ -20,7 +20,7 @@ from hschunk.exceptions import (
     UnsupportedFormatError,
     ValidationError,
 )
-from hschunk.models import Chunk, ExtractedDocument
+from hschunk.models import Chunk, ExtractedDocument, as_metadatas, as_texts
 
 __all__ = [
     "Chunk",
@@ -30,6 +30,8 @@ __all__ = [
     "ReaderError",
     "UnsupportedFormatError",
     "ValidationError",
+    "as_metadatas",
+    "as_texts",
     "chunk",
     "chunk_bytes",
     "chunk_file",
@@ -41,7 +43,7 @@ __all__ = [
     "read_text",
 ]
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 __author__ = "harshasuraweera"
 __author_email__ = "hi@harshasuraweera.com"
 __organization__ = "HSWorks"

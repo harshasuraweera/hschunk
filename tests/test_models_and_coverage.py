@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from hschunk import Chunk, chunk_file, chunk_text
+from hschunk import Chunk, as_metadatas, as_texts, chunk_file, chunk_text
 from hschunk.config import ChunkConfig
 from hschunk.exceptions import DependencyError, ValidationError
 from hschunk.models import ExtractedDocument
@@ -20,6 +20,8 @@ from hschunk.splitting.recursive import split_text
 def test_chunk_and_document_models() -> None:
     item = Chunk(text="hello", metadata={"a": 1})
     assert item.page_content == "hello"
+    assert str(item) == "hello"
+    assert len(item) == 5
     assert item.to_dict() == {"text": "hello", "metadata": {"a": 1}}
     doc = item.to_langchain()
     assert doc.page_content == "hello"
@@ -31,6 +33,18 @@ def test_chunk_and_document_models() -> None:
         Chunk(text=123, metadata={})  # type: ignore[arg-type]
     with pytest.raises(TypeError):
         ExtractedDocument(text="x", metadata="bad")  # type: ignore[arg-type]
+
+
+def test_as_texts_and_metadatas() -> None:
+    chunks = [
+        Chunk(text="one", metadata={"source": "a"}),
+        Chunk(text="two", metadata={"source": "b"}),
+    ]
+    assert as_texts(chunks) == ["one", "two"]
+    assert as_texts(["already", "strings"]) == ["already", "strings"]
+    assert as_metadatas(chunks) == [{"source": "a"}, {"source": "b"}]
+    with pytest.raises(TypeError):
+        as_texts([123])  # type: ignore[list-item]
 
 
 def test_empty_text_returns_no_chunks() -> None:

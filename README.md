@@ -43,8 +43,8 @@ PyPI: [pypi.org/project/hschunk](https://pypi.org/project/hschunk/)
 Publishing uses PyPI **Trusted Publishing** (OIDC) from GitHub Actions. Push a version tag to release:
 
 ```bash
-git tag v0.1.3
-git push origin v0.1.3
+git tag v0.1.4
+git push origin v0.1.4
 ```
 
 The `publish to PyPI` job in `.github/workflows/ci.yml` uploads the package.
@@ -95,7 +95,7 @@ text = read_text("document.pdf")
 ### Output modes
 
 ```python
-# Structured chunks (default)
+# Structured chunks (default) — use .text for vector DBs
 chunks = chunk_file("document.pdf", output="chunks")
 print(chunks[0].text)
 print(chunks[0].metadata)
@@ -106,6 +106,25 @@ docs = chunk_file("document.pdf", output="documents")
 # Plain strings or dicts
 texts = chunk_file("document.pdf", output="text")
 dicts = chunk_file("document.pdf", output="dicts")
+```
+
+### Vector databases (Chroma, etc.)
+
+`Chroma.from_texts()` expects **strings**, not `Chunk` objects:
+
+```python
+from hschunk import as_metadatas, as_texts, chunk_file
+
+chunks = chunk_file("document.pdf")
+Chroma.from_texts(
+    texts=as_texts(chunks),
+    metadatas=as_metadatas(chunks),
+    embedding=embeddings,
+)
+
+# Or request strings directly:
+texts = chunk_file("document.pdf", output="text")
+Chroma.from_texts(texts=texts, embedding=embeddings)
 ```
 
 ### Reusable configuration

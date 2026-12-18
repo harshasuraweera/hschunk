@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.4] — 2026-12-18
+
+### Added
+
+- `as_texts()` / `as_metadatas()` helpers for vector DB APIs (e.g. Chroma).
+- `Chunk.__str__` / `Chunk.__len__` for clearer logging and sizing.
+- README example showing how to pass chunk text + metadata into Chroma.
+
 ## [0.1.3] — 2026-12-18
 
 ### Fixed
